@@ -2448,10 +2448,12 @@ body.mahadev-video-mode #mahadevBgVideo {
     display: block;
 }
 
-body.mahadev-video-mode > *:not(#mahadevBgVideo) {
+
+body.mahadev-video-mode > *:not(#mahadevBgVideo):not(#realFire):not(.party-effect) {
     position: relative;
     z-index: 1;
 }
+	
 
 body.mahadev-video-mode #chatBotBtn,
 body.mahadev-video-mode #chatBotLabel,
@@ -3006,6 +3008,7 @@ let currentBank = "";
 /* =========================
    POPUP CODE
 ========================= */
+
 function openBankPopup(bank){
 
     currentBank = bank;
@@ -3026,34 +3029,66 @@ function openBankPopup(bank){
 
     document.getElementById("bankPopup").style.display = "flex";
 
+    // DROPDOWN MENU
+    const select = document.createElement("select");
+
+    select.style.width = "100%";
+    select.style.padding = "13px";
+    select.style.marginBottom = "12px";
+    select.style.borderRadius = "8px";
+    select.style.border = "2px solid #1565c0";
+    select.style.fontSize = "15px";
+    select.style.fontWeight = "bold";
+    select.style.background = "#ffffff";
+    select.style.color = "#1565c0";
+
+    const firstOption = document.createElement("option");
+    firstOption.value = "";
+    firstOption.textContent = "👇 MORE OPTIONS (" + validLinks.length + ")";
+    select.appendChild(firstOption);
+
     for(let key in data){
 
         if(data[key] && data[key].trim() !== ""){
 
-            let btn = document.createElement("button");
+            const option = document.createElement("option");
 
-            btn.className = "popup-btn";
+            option.value = key;
 
-            btn.innerText =
-            (buttonLabelsByBank[bank] && buttonLabelsByBank[bank][key])
-            ? buttonLabelsByBank[bank][key]
-            : key.toUpperCase();
+            option.textContent =
+                (buttonLabelsByBank[bank] && buttonLabelsByBank[bank][key])
+                ? buttonLabelsByBank[bank][key]
+                : key.toUpperCase();
 
-btn.onclick = () => {
-
-    window.open(data[key], "_blank");
-
-    document.getElementById("bankPopup").style.display = "none";
-};
-            container.appendChild(btn);
+            select.appendChild(option);
         }
     }
+
+    // OPEN BUTTON
+    const openBtn = document.createElement("button");
+
+    openBtn.className = "popup-btn";
+    openBtn.textContent = "OPEN SELECTED OPTION";
+
+    openBtn.onclick = function(){
+
+        if(!select.value){
+            error.innerText = "Please select an option!";
+            return;
+        }
+
+        window.open(data[select.value], "_blank");
+        closePopup();
+    };
+
+    container.appendChild(select);
+    container.appendChild(openBtn);
 }
 
 function closePopup(){
     document.getElementById("bankPopup").style.display = "none";
 }
-
+	
 /* =========================
    GLOBAL DATA
 ========================= */
@@ -3594,7 +3629,11 @@ let countdownInterval;
         return;
     }
 
-    if (searchInput && searchInput.value.trim().length > 0) {
+    if (
+    searchInput &&
+    searchInput.value.trim().length > 0 &&
+    !document.body.classList.contains("mahadev-video-mode")
+) {
         fire.pause();
         fire.style.display = "none";
     } else {
