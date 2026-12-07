@@ -3009,6 +3009,7 @@ let currentBank = "";
    POPUP CODE
 ========================= */
 
+
 function openBankPopup(bank){
 
     currentBank = bank;
@@ -3064,30 +3065,41 @@ function openBankPopup(bank){
         }
     }
 
-    // OPEN BUTTON
-    // OPEN BUTTON
-const openBtn = document.createElement("button");
+    // SELECT KARTE HI LINK OPEN
+    select.onchange = function(){
 
-openBtn.className = "popup-btn";
-openBtn.textContent = "OPEN SELECTED OPTION";
+        if(!select.value) return;
 
-openBtn.onclick = function(){
+        window.open(data[select.value], "_blank");
+        closePopup();
+    };
 
-    if(!select.value){
-        error.innerText = "Please select an option!";
-        return;
-    }
+    // OPEN SELECTED OPTION BUTTON
+    const openBtn = document.createElement("button");
 
-    window.open(data[select.value], "_blank");
-    closePopup();
-};
+    openBtn.className = "popup-btn";
+    openBtn.textContent = "OPEN SELECTED OPTION";
 
-container.appendChild(select);
-container.appendChild(openBtn);
+    openBtn.onclick = function(){
+
+        if(!select.value){
+            error.innerText = "Please select an option!";
+            return;
+        }
+
+        window.open(data[select.value], "_blank");
+        closePopup();
+    };
+
+    container.appendChild(select);
+    container.appendChild(openBtn);
+}
+
+// CLOSE POPUP
 function closePopup(){
     document.getElementById("bankPopup").style.display = "none";
 }
-	
+
 /* =========================
    GLOBAL DATA
 ========================= */
