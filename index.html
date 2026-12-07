@@ -3065,26 +3065,25 @@ function openBankPopup(bank){
     }
 
     // OPEN BUTTON
-    const openBtn = document.createElement("button");
+    // OPEN BUTTON
+const openBtn = document.createElement("button");
 
-    openBtn.className = "popup-btn";
-    openBtn.textContent = "OPEN SELECTED OPTION";
+openBtn.className = "popup-btn";
+openBtn.textContent = "OPEN SELECTED OPTION";
 
-    openBtn.onclick = function(){
+openBtn.onclick = function(){
 
-        if(!select.value){
-            error.innerText = "Please select an option!";
-            return;
-        }
+    if(!select.value){
+        error.innerText = "Please select an option!";
+        return;
+    }
 
-        window.open(data[select.value], "_blank");
-        closePopup();
-    };
+    window.open(data[select.value], "_blank");
+    closePopup();
+};
 
-    container.appendChild(select);
-    container.appendChild(openBtn);
-}
-
+container.appendChild(select);
+container.appendChild(openBtn);
 function closePopup(){
     document.getElementById("bankPopup").style.display = "none";
 }
