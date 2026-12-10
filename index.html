@@ -3010,6 +3010,7 @@ let currentBank = "";
 ========================= */
 
 
+
 function openBankPopup(bank){
 
     currentBank = bank;
@@ -3030,72 +3031,86 @@ function openBankPopup(bank){
 
     document.getElementById("bankPopup").style.display = "flex";
 
-    // DROPDOWN MENU
-    const select = document.createElement("select");
+    // ONLY CIBIL: DROPDOWN
+    if(String(bank).toUpperCase() === "CIBIL"){
 
-    select.style.width = "100%";
-    select.style.padding = "13px";
-    select.style.marginBottom = "12px";
-    select.style.borderRadius = "8px";
-    select.style.border = "2px solid #1565c0";
-    select.style.fontSize = "15px";
-    select.style.fontWeight = "bold";
-    select.style.background = "#ffffff";
-    select.style.color = "#1565c0";
+        const select = document.createElement("select");
 
-    const firstOption = document.createElement("option");
-    firstOption.value = "";
-    firstOption.textContent = "👇 MORE OPTIONS (" + validLinks.length + ")";
-    select.appendChild(firstOption);
+        select.style.width = "100%";
+        select.style.padding = "13px";
+        select.style.marginBottom = "12px";
+        select.style.borderRadius = "8px";
+        select.style.border = "2px solid #1565c0";
+        select.style.fontSize = "15px";
+        select.style.fontWeight = "bold";
+        select.style.background = "#ffffff";
+        select.style.color = "#1565c0";
 
-    for(let key in data){
+        const firstOption = document.createElement("option");
+        firstOption.value = "";
+        firstOption.textContent = "👇 MORE OPTIONS (" + validLinks.length + ")";
+        select.appendChild(firstOption);
 
-        if(data[key] && data[key].trim() !== ""){
+        for(let key in data){
 
-            const option = document.createElement("option");
+            if(data[key] && data[key].trim() !== ""){
 
-            option.value = key;
+                const option = document.createElement("option");
+                option.value = key;
 
-            option.textContent =
-                (buttonLabelsByBank[bank] && buttonLabelsByBank[bank][key])
-                ? buttonLabelsByBank[bank][key]
-                : key.toUpperCase();
+                option.textContent =
+                    (buttonLabelsByBank[bank] && buttonLabelsByBank[bank][key])
+                    ? buttonLabelsByBank[bank][key]
+                    : key.toUpperCase();
 
-            select.appendChild(option);
+                select.appendChild(option);
+            }
+        }
+
+        const openBtn = document.createElement("button");
+        openBtn.className = "popup-btn";
+        openBtn.textContent = "OPEN SELECTED OPTION";
+
+        openBtn.onclick = function(){
+
+            if(!select.value){
+                error.innerText = "Please select an option!";
+                return;
+            }
+
+            window.open(data[select.value], "_blank");
+            closePopup();
+        };
+
+        container.appendChild(select);
+        container.appendChild(openBtn);
+
+    } else {
+
+        // ALL OTHER BANKS: OLD BUTTON STYLE
+        for(let key in data){
+
+            if(data[key] && data[key].trim() !== ""){
+
+                let btn = document.createElement("button");
+                btn.className = "popup-btn";
+
+                btn.innerText =
+                    (buttonLabelsByBank[bank] && buttonLabelsByBank[bank][key])
+                    ? buttonLabelsByBank[bank][key]
+                    : key.toUpperCase();
+
+                btn.onclick = () => {
+                    window.open(data[key], "_blank");
+                    closePopup();
+                };
+
+                container.appendChild(btn);
+            }
         }
     }
-
-    // SELECT KARTE HI LINK OPEN
-    select.onchange = function(){
-
-        if(!select.value) return;
-
-        window.open(data[select.value], "_blank");
-        closePopup();
-    };
-
-    // OPEN SELECTED OPTION BUTTON
-    const openBtn = document.createElement("button");
-
-    openBtn.className = "popup-btn";
-    openBtn.textContent = "OPEN SELECTED OPTION";
-
-    openBtn.onclick = function(){
-
-        if(!select.value){
-            error.innerText = "Please select an option!";
-            return;
-        }
-
-        window.open(data[select.value], "_blank");
-        closePopup();
-    };
-
-    container.appendChild(select);
-    container.appendChild(openBtn);
 }
 
-// CLOSE POPUP
 function closePopup(){
     document.getElementById("bankPopup").style.display = "none";
 }
