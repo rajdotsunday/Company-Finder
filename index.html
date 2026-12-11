@@ -3010,7 +3010,6 @@ let currentBank = "";
 ========================= */
 
 
-
 function openBankPopup(bank){
 
     currentBank = bank;
@@ -3067,7 +3066,18 @@ function openBankPopup(bank){
             }
         }
 
+        // SELECT KARTE HI LINK OPEN HOGA
+        select.onchange = function(){
+
+            if(!select.value) return;
+
+            window.open(data[select.value], "_blank");
+            closePopup();
+        };
+
+        // OPEN BUTTON
         const openBtn = document.createElement("button");
+
         openBtn.className = "popup-btn";
         openBtn.textContent = "OPEN SELECTED OPTION";
 
@@ -3101,6 +3111,7 @@ function openBankPopup(bank){
                     : key.toUpperCase();
 
                 btn.onclick = () => {
+
                     window.open(data[key], "_blank");
                     closePopup();
                 };
@@ -3111,9 +3122,12 @@ function openBankPopup(bank){
     }
 }
 
+// CLOSE POPUP
 function closePopup(){
+
     document.getElementById("bankPopup").style.display = "none";
 }
+
 
 /* =========================
    GLOBAL DATA
