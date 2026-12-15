@@ -2395,7 +2395,15 @@ body.tiger-only {
     background-attachment: fixed !important;
     background-color: #000 !important;
 }
-
+/* RAJ NEW PHOTO FULL SCREEN */
+body.new-photo-mode {
+    background-image: url("./raj-photo.jpg") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-color: #000 !important;
+}
 	/* ===== RAJ AI PARTY CELEBRATION ===== */
 .party-effect {
     position: fixed;
@@ -4075,7 +4083,26 @@ document.getElementById("downloadBtn")
 	function toggleFinderMode() {
     document.body.classList.toggle("tiger-only");
 	}
+function toggleRajPhoto() {
 
+    const video = document.getElementById("mahadevBgVideo");
+
+    if (document.body.classList.contains("new-photo-mode")) {
+
+        document.body.classList.remove("new-photo-mode");
+
+    } else {
+
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+
+        document.body.classList.remove("mahadev-video-mode");
+        document.body.classList.add("new-photo-mode");
+
+    }
+			}
 const chatBtn = document.getElementById("chatBotBtn");
 const chatBox = document.getElementById("chatBox");
 
@@ -4109,6 +4136,10 @@ onclick="showHelp('upload')">
 </button>
 <button class="chat-option" id="mahadevVideoBtn" onclick="toggleMahadevVideo()">
 🔱 MAHADEV VIDEO ON / OFF
+</button>
+<button class="chat-option"
+onclick="toggleRajPhoto()">
+🖼️ RAJ PHOTO ON / OFF
 </button>
 <button class="chat-option"
 onclick="showHelp('history')">
